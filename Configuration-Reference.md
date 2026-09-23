@@ -25,10 +25,28 @@ Portarr is configured entirely through environment variables — copy `.env.exam
 
 | Variable | Notes |
 |---|---|
-| `TAUTULLI_URL`, `TAUTULLI_API_KEY` | Now-playing, dashboard stats. |
+| `TAUTULLI_URL`, `TAUTULLI_API_KEY` | Plex now-playing, dashboard stats. |
 | `SONARR_URL`, `SONARR_API_KEY` | TV release calendar. |
 | `RADARR_URL`, `RADARR_API_KEY` | Movie release calendar. |
 | `OVERSEERR_URL`, `OVERSEERR_API_KEY` | Pending requests, availability notifications. |
+
+## Jellyfin (optional)
+
+| Variable | Notes |
+|---|---|
+| `JELLYFIN_URL` | Your Jellyfin server's URL, e.g. `https://jellyfin.example.com`. |
+| `JELLYFIN_API_KEY` | Dashboard → API Keys → New API Key. |
+
+Setting both turns on Jellyfin login (username + password, checked live against your server, never stored) alongside Plex. Every enabled Jellyfin account becomes a member; Jellyfin admins become portal owners. Jellyfin has no per-user email, so Portarr looks it up in Overseerr/Seerr's user list (matched by unique username, or by Jellyfin id when Seerr knows it) — with no match, the member is listed but excluded from mailings.
+
+## Jellyfin activity (optional, requires Jellyfin above)
+
+| Variable | Notes |
+|---|---|
+| `JELLYFIN_ACTIVITY_SOURCE` | `native` (default) or `jellystat`. Chooses how now-playing/stats/history are sourced for Jellyfin members. |
+| `JELLYSTAT_URL`, `JELLYSTAT_API_KEY` | Only used when `JELLYFIN_ACTIVITY_SOURCE=jellystat`. Jellystat → Settings → API Keys. |
+
+With `JELLYFIN_ACTIVITY_SOURCE` left at its default (`native`), Jellyfin members get now-playing only, read straight from Jellyfin's own `/Sessions` — no extra service to run. Setting it to `jellystat` and pointing `JELLYSTAT_URL`/`JELLYSTAT_API_KEY` at a running [Jellystat](https://github.com/CyferShepard/Jellystat) instance gives Jellyfin members the same dashboard sections Plex members get from Tautulli: personal stats, watch history, and the "Box Office" global widget (most-watched/popular movies and shows, most active libraries and users).
 
 ## SMTP (required)
 
