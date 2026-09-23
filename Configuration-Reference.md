@@ -59,7 +59,7 @@ With `JELLYFIN_ACTIVITY_SOURCE` left at its default (`native`), Jellyfin members
 
 ## Sidebar shortcuts (optional)
 
-Six independent link slots — Plex, Overseerr, Tautulli, Wizarr, Posterr, Plex Rewind. Full details, including why the icon URL is never auto-guessed: **[Sidebar Shortcuts](Sidebar-Shortcuts)**.
+Eight independent link slots — Plex, Overseerr, Tautulli, Jellyfin, Jellystat, Wizarr, Posterr, Plex Rewind. Full details, including why the icon URL is never auto-guessed: **[Sidebar Shortcuts](Sidebar-Shortcuts)**.
 
 ```
 SHORTCUT_PLEX_URL=https://plex.example.com
